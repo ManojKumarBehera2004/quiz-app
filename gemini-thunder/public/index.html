@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gemini Thunder Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="thunder-bg">
+    <div class="thunder-overlay"></div>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">⚡ Thunder</div>
+        <button class="icon-btn" id="newChatBtn" title="New chat">＋</button>
+      </div>
+      <div class="conversation-list" id="conversationList"></div>
+      <div class="sidebar-footer">
+        <a href="https://platform.openai.com/" target="_blank" rel="noreferrer">Connect API for live answers</a>
+      </div>
+    </aside>
+
+    <main class="chat">
+      <header class="chat-header">
+        <div class="chat-title">Gemini Thunder</div>
+        <div class="chat-actions">
+          <button class="ghost-btn" id="clearBtn">Clear</button>
+          <button class="ghost-btn" id="regenerateBtn">Regenerate</button>
+        </div>
+      </header>
+
+      <div class="messages" id="messages"></div>
+
+      <footer class="composer">
+        <div class="composer-inner">
+          <textarea id="input" placeholder="Ask anything..." rows="1"></textarea>
+          <div class="composer-actions">
+            <button class="icon-btn" id="stopBtn" title="Stop">■</button>
+            <button class="send-btn" id="sendBtn" title="Send">Send</button>
+          </div>
+        </div>
+        <div class="hints">Press Enter to send • Shift+Enter for newline</div>
+      </footer>
+    </main>
+  </div>
+
+  <template id="messageTemplate">
+    <div class="message">
+      <div class="avatar"></div>
+      <div class="bubble">
+        <div class="bubble-content"></div>
+        <div class="bubble-tools">
+          <button class="tool-btn copy">Copy</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>
